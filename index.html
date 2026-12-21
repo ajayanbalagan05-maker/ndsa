@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Uncharted Signal | NDSA</title>
+<style>
+body{margin:0;background:#0b1513;color:#e8f0ec;font:15px Arial,sans-serif}main{max-width:1050px;margin:40px auto;padding:24px}
+h1{color:#7ee0b2;margin-bottom:4px}.muted{color:#a9bbb3}.panel{background:#14231f;border:1px solid #29453b;border-radius:14px;padding:20px;margin:18px 0}
+input,button{padding:10px;border-radius:8px;border:1px solid #527363;background:#0d1915;color:#fff}button{background:#237a55;cursor:pointer}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px;border-bottom:1px solid #29453b}
+.warn{color:#ffd58a}.pill{color:#9fe8c1}
+</style></head><body><main>
+<h1>The Uncharted Signal</h1><div class="muted">Dynamic Biodiversity Discovery & Adaptive Unknown Species Intelligence · Team NDSA</div>
+<div class="panel"><h2>Exploratory image clustering</h2><p class="muted">Add permitted wildlife images to <code>data/images</code>. The prototype extracts visual features and groups similar images for human review.</p>
+<form method="post">Number of clusters: <input type="number" name="clusters" min="2" value="5"><button type="submit">Analyse images</button></form>
+{% if error %}<p class="warn">{{ error }}</p>{% endif %}
+{% if result %}<h3>{{ result.total }} images · {{ result.clusters }} clusters</h3>
+<table><tr><th>Image filename</th><th>Temporary cluster ID</th></tr>
+{% for item in result.images %}<tr><td>{{ item.name }}</td><td class="pill">{{ item.cluster }}</td></tr>{% endfor %}</table>
+{% endif %}</div>
+<div class="panel warn"><strong>Scientific caution:</strong> These clusters are exploratory visual-similarity groups, not species identifications. They do not prove that an observation is unknown or represents a new species. Expert review and independent evidence are required.</div>
+<div class="muted">NDSA · Image-only prototype</div></main></body></html>
